@@ -9,48 +9,40 @@ interface SubsystemSpec {
   id: string;
   code: string;
   title: string;
-  layer: string;
   pipeline: string;
-  stack: string;
   status: string;
   accent: "lime" | "violet";
 }
 
 const SUBSYSTEMS: readonly SubsystemSpec[] = [
   {
-    id: "core",
+    id: "software",
     code: "01_SYS",
-    title: "SOFTWARE ARCHITECTURE",
-    layer: "FULL-STACK // TYPE-SAFE",
-    pipeline: "MODULAR_UI → API → DATA",
-    stack: "TS · NEXT.JS · NODE",
-    status: "ACTIVE_BUILD",
+    title: "SOFTWARE ENGINEERING",
+    pipeline: "JAVA · REACT · NEXT.JS",
+    status: "FULL-STACK",
     accent: "lime",
   },
   {
-    id: "intelligence",
+    id: "ai",
     code: "02_AI",
-    title: "INTELLIGENT SYSTEMS",
-    layer: "AI & DATA SCIENCE",
-    pipeline: "INGEST → MODEL → INFER",
-    stack: "PYTHON · ML · DATA",
-    status: "RESEARCH_READY",
+    title: "AI & DATA SCIENCE",
+    pipeline: "PYTHON · MACHINE LEARNING",
+    status: "PRACTICAL_AI",
     accent: "violet",
   },
   {
-    id: "product",
+    id: "archive",
     code: "03_LAB",
-    title: "APPLIED ENGINEERING",
-    layer: "PRODUCT DELIVERY",
-    pipeline: "PROTOTYPE → TEST → SHIP",
-    stack: "REACT · MOTION · SQL",
-    status: "VERIFIED",
+    title: "PERSONAL PROJECTS",
+    pipeline: "IDEA → SYSTEM → PRODUCT",
+    status: "ARCHIVE_SW01",
     accent: "lime",
   },
 ] as const;
 
 /**
- * Interactive engineering schematic and archive telemetry dossier replacing decorative 3D visuals.
+ * Compact interactive engineering schematic representing Siddhant Wadher's software & AI work.
  */
 export function ArchiveSchematic() {
   const prefersReducedMotion = useReducedMotion();
@@ -61,7 +53,7 @@ export function ArchiveSchematic() {
   return (
     <div
       data-cursor="project"
-      className="relative border border-border bg-surface"
+      className="relative mx-auto w-full max-w-[440px] border border-border bg-surface lg:ml-auto lg:mr-0"
     >
       {/* Corner registration fiducials */}
       <span
@@ -82,15 +74,15 @@ export function ArchiveSchematic() {
       />
 
       {/* Top schematic header */}
-      <div className="flex items-center justify-between border-b border-border px-4 py-3">
+      <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5">
         <TechnicalLabel variant="lime">SCHEMATIC // SW-SYS-00</TechnicalLabel>
-        <TechnicalLabel>REV 2026.01</TechnicalLabel>
+        <TechnicalLabel>PORTFOLIO.2026</TechnicalLabel>
       </div>
 
       {/* Subsystem selector tabs */}
       <div
         role="tablist"
-        aria-label="Engineering subsystem specifications"
+        aria-label="Engineering focus areas"
         className="grid grid-cols-3 border-b border-border"
       >
         {SUBSYSTEMS.map((item, idx) => {
@@ -105,7 +97,7 @@ export function ArchiveSchematic() {
               id={`schematic-tab-${item.id}`}
               onClick={() => setActiveIndex(idx)}
               className={cn(
-                "relative border-r border-border px-3 py-2.5 text-left font-mono text-[10px] tracking-[0.14em] uppercase transition-colors last:border-r-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:text-[11px]",
+                "relative border-r border-border px-2.5 py-2 text-left font-mono text-[10px] tracking-[0.13em] uppercase transition-colors last:border-r-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent",
                 isSelected
                   ? "bg-surface-elevated text-foreground"
                   : "text-muted hover:bg-background/60 hover:text-foreground",
@@ -136,15 +128,15 @@ export function ArchiveSchematic() {
         role="tabpanel"
         id={`schematic-panel-${current.id}`}
         aria-labelledby={`schematic-tab-${current.id}`}
-        className="relative overflow-hidden border-b border-border bg-background/70 p-5 sm:p-6"
+        className="relative overflow-hidden border-b border-border bg-background/70 p-3.5 sm:p-4"
       >
-        <div className="mb-3 flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="font-mono text-[9.5px] tracking-[0.14em] text-muted uppercase sm:text-[10px]">
             FIG. {current.code} — {current.title}
           </span>
           <span
             className={cn(
-              "font-mono text-[10px] tracking-[0.14em] uppercase",
+              "font-mono text-[9.5px] tracking-[0.13em] uppercase sm:text-[10px]",
               isLime ? "text-accent" : "text-accent-secondary",
             )}
           >
@@ -153,17 +145,17 @@ export function ArchiveSchematic() {
         </div>
 
         <svg
-          viewBox="0 0 420 220"
-          className="h-44 w-full sm:h-52"
+          viewBox="0 0 420 210"
+          className="h-36 w-full sm:h-40 lg:h-[164px]"
           role="img"
           aria-label={`Technical blueprint diagram for ${current.title}`}
         >
           {/* Orthogonal reference axes */}
           <line
             x1="16"
-            y1="110"
+            y1="105"
             x2="404"
-            y2="110"
+            y2="105"
             stroke="#292D30"
             strokeDasharray="3 4"
           />
@@ -171,7 +163,7 @@ export function ArchiveSchematic() {
             x1="210"
             y1="14"
             x2="210"
-            y2="206"
+            y2="196"
             stroke="#292D30"
             strokeDasharray="3 4"
           />
@@ -179,16 +171,16 @@ export function ArchiveSchematic() {
           {/* Calibration rings */}
           <circle
             cx="210"
-            cy="110"
-            r="74"
+            cy="105"
+            r="70"
             fill="none"
             stroke="#292D30"
             strokeWidth="1"
           />
           <circle
             cx="210"
-            cy="110"
-            r="46"
+            cy="105"
+            r="44"
             fill="none"
             stroke="#292D30"
             strokeWidth="1"
@@ -198,9 +190,9 @@ export function ArchiveSchematic() {
           {/* Outer technical bounding frame */}
           <rect
             x="24"
-            y="22"
+            y="20"
             width="372"
-            height="176"
+            height="170"
             fill="none"
             stroke="#292D30"
             strokeWidth="1"
@@ -209,17 +201,20 @@ export function ArchiveSchematic() {
           {/* Animated signal bus routing */}
           <motion.path
             key={`bus-primary-${current.id}`}
-            d="M 52 64 L 132 64 L 164 110 L 256 110 L 288 64 L 368 64"
+            d="M 52 60 L 132 60 L 164 105 L 256 105 L 288 60 L 368 60"
             fill="none"
             stroke={isLime ? "#C5F467" : "#A78BFA"}
             strokeWidth="1.5"
             initial={{ pathLength: prefersReducedMotion ? 1 : 0, opacity: 0.4 }}
             animate={{ pathLength: 1, opacity: 0.95 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.75, ease: "easeOut" }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.75,
+              ease: "easeOut",
+            }}
           />
           <motion.path
             key={`bus-secondary-${current.id}`}
-            d="M 52 156 L 132 156 L 164 110 L 256 110 L 288 156 L 368 156"
+            d="M 52 150 L 132 150 L 164 105 L 256 105 L 288 150 L 368 150"
             fill="none"
             stroke={isLime ? "#A78BFA" : "#C5F467"}
             strokeWidth="1.25"
@@ -236,31 +231,29 @@ export function ArchiveSchematic() {
           {/* Central core reticle */}
           <motion.circle
             cx="210"
-            cy="110"
-            r="14"
+            cy="105"
+            r="13"
             fill="#111416"
             stroke={isLime ? "#C5F467" : "#A78BFA"}
             strokeWidth="1.5"
             animate={
-              prefersReducedMotion
-                ? undefined
-                : { scale: [1, 1.08, 1] }
+              prefersReducedMotion ? undefined : { scale: [1, 1.08, 1] }
             }
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           />
           <circle
             cx="210"
-            cy="110"
+            cy="105"
             r="3.5"
             fill={isLime ? "#C5F467" : "#A78BFA"}
           />
 
           {/* Terminal pin nodes */}
           {[
-            { x: 52, y: 64, label: "IN_01" },
-            { x: 52, y: 156, label: "IN_02" },
-            { x: 368, y: 64, label: "OUT_A" },
-            { x: 368, y: 156, label: "OUT_B" },
+            { x: 52, y: 60, label: "IN_01" },
+            { x: 52, y: 150, label: "IN_02" },
+            { x: 368, y: 60, label: "OUT_A" },
+            { x: 368, y: 150, label: "OUT_B" },
           ].map((node) => (
             <g key={node.label}>
               <rect
@@ -288,7 +281,7 @@ export function ArchiveSchematic() {
           {/* Center readout tag */}
           <text
             x="210"
-            y="192"
+            y="182"
             textAnchor="middle"
             fill="#92969A"
             fontSize="8.5"
@@ -300,36 +293,41 @@ export function ArchiveSchematic() {
         </svg>
       </div>
 
-      {/* Archive specification ledger */}
-      <dl className="grid grid-cols-2 divide-x divide-y divide-border font-mono text-[11px]">
-        <div className="p-3.5">
-          <dt className="text-[10px] tracking-[0.16em] text-muted uppercase">
+      {/* Portfolio technical specification ledger */}
+      <dl className="grid grid-cols-2 divide-x divide-y divide-border font-mono text-[10px] sm:text-[10.5px]">
+        <div className="p-2.5 sm:p-3">
+          <dt className="text-[9.5px] tracking-[0.15em] text-muted uppercase">
             DOMAIN
           </dt>
-          <dd className="mt-1 font-medium text-foreground">{current.layer}</dd>
+          <dd className="mt-0.5 font-medium text-foreground">
+            SOFTWARE ENGINEERING / AI
+          </dd>
         </div>
-        <div className="p-3.5">
-          <dt className="text-[10px] tracking-[0.16em] text-muted uppercase">
-            STACK_TRACE
+        <div className="p-2.5 sm:p-3">
+          <dt className="text-[9.5px] tracking-[0.15em] text-muted uppercase">
+            STACK
           </dt>
-          <dd className="mt-1 font-medium text-accent">{current.stack}</dd>
+          <dd className="mt-0.5 font-medium text-accent">
+            PYTHON · JAVA · REACT · NEXT.JS
+          </dd>
         </div>
-        <div className="p-3.5">
-          <dt className="text-[10px] tracking-[0.16em] text-muted uppercase">
-            ARCHIVE_INDEX
+        <div className="p-2.5 sm:p-3">
+          <dt className="text-[9.5px] tracking-[0.15em] text-muted uppercase">
+            FOCUS
           </dt>
-          <dd className="mt-1 font-medium text-foreground">00 / 07 CHAPTERS</dd>
+          <dd className="mt-0.5 font-medium text-foreground">
+            MACHINE LEARNING / FULL-STACK
+          </dd>
         </div>
-        <div className="p-3.5">
-          <dt className="text-[10px] tracking-[0.16em] text-muted uppercase">
-            CALIBRATION
+        <div className="p-2.5 sm:p-3">
+          <dt className="text-[9.5px] tracking-[0.15em] text-muted uppercase">
+            ARCHIVE
           </dt>
-          <dd className="mt-1 font-medium text-accent-secondary">
-            NOMINAL // 2026
+          <dd className="mt-0.5 font-medium text-accent-secondary">
+            PERSONAL PROJECTS
           </dd>
         </div>
       </dl>
     </div>
   );
 }
-

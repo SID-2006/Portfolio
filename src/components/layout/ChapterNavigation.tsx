@@ -9,7 +9,7 @@ import type { ChapterItem } from "@/types";
 import { ScrollProgress } from "./ScrollProgress";
 
 /**
- * Chapter-based archive navigation: fixed left index rail on desktop and
+ * Chapter-based portfolio navigation: fixed left sidebar on desktop and
  * full-screen directory drawer on mobile & tablet viewports.
  */
 export function ChapterNavigation() {
@@ -82,7 +82,7 @@ export function ChapterNavigation() {
         });
       } else {
         setPendingNotice(
-          `${chapter.number} / ${chapter.label} — queued for upcoming archive phase`,
+          `${chapter.number} / ${chapter.label} — queued for upcoming portfolio phase`,
         );
       }
     },
@@ -107,16 +107,13 @@ export function ChapterNavigation() {
 
   return (
     <>
-      {/* Mobile & tablet sticky archive header bar */}
+      {/* Mobile & tablet sticky portfolio header bar */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md lg:hidden">
         <div className="flex h-14 items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 bg-accent"
-            />
-            <span className="font-mono text-xs font-semibold tracking-[0.16em] text-foreground uppercase">
-              {SITE_CONFIG.archiveCode}
+            <span aria-hidden="true" className="h-2 w-2 bg-accent" />
+            <span className="text-xs font-semibold tracking-[0.12em] text-foreground uppercase sm:text-sm">
+              {SITE_CONFIG.name}
             </span>
             <span className="hidden text-border sm:inline" aria-hidden="true">
               /
@@ -135,28 +132,26 @@ export function ChapterNavigation() {
             aria-controls="mobile-chapter-directory"
             aria-label={
               isDrawerOpen
-                ? "Close chapter directory"
-                : "Open chapter directory"
+                ? "Close portfolio chapter directory"
+                : "Open portfolio chapter directory"
             }
             className="inline-flex h-8 items-center gap-2 rounded-[2px] border border-border bg-surface px-3 font-mono text-[11px] tracking-[0.16em] text-foreground uppercase transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span>{isDrawerOpen ? "CLOSE" : "INDEX"}</span>
-            <span className="text-accent">
-              [{activeChapter.number}]
-            </span>
+            <span className="text-accent">[{activeChapter.number}]</span>
           </button>
         </div>
         <ScrollProgress orientation="horizontal" />
       </header>
 
-      {/* Mobile & tablet distinctive archive directory overlay */}
+      {/* Mobile & tablet distinctive portfolio directory overlay */}
       <AnimatePresence>
         {isDrawerOpen && (
           <motion.div
             id="mobile-chapter-directory"
             role="dialog"
             aria-modal="true"
-            aria-label="Archive chapter directory"
+            aria-label="Siddhant Wadher portfolio chapter directory"
             initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -12 }}
@@ -164,14 +159,14 @@ export function ChapterNavigation() {
             className="fixed inset-x-0 top-14 bottom-0 z-50 flex flex-col justify-between overflow-y-auto border-t border-border bg-background/98 p-6 backdrop-blur-md lg:hidden"
           >
             <div>
-              <div className="mb-6 flex items-center justify-between border-b border-border pb-3">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                 <TechnicalLabel variant="lime">
-                  ARCHIVE_DIRECTORY // 00—07
+                  {`${SITE_CONFIG.name} // CHAPTERS`}
                 </TechnicalLabel>
-                <TechnicalLabel>{SITE_CONFIG.name}</TechnicalLabel>
+                <TechnicalLabel>{SITE_CONFIG.archiveCode}</TechnicalLabel>
               </div>
 
-              <nav aria-label="Mobile archive chapters">
+              <nav aria-label="Siddhant Wadher mobile portfolio chapters">
                 <ul className="divide-y divide-border border-y border-border">
                   {ARCHIVE_CHAPTERS.map((chapter) => {
                     const isActive = chapter.id === activeId;
@@ -218,115 +213,118 @@ export function ChapterNavigation() {
             </div>
 
             <div className="mt-8 flex items-center justify-between border-t border-border pt-4 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-              <span>{SITE_CONFIG.archiveTitle}</span>
+              <span>{SITE_CONFIG.portfolioSubtitle}</span>
               <span>ESC TO CLOSE</span>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Desktop fixed left archive chapter rail */}
+      {/* Desktop fixed left portfolio chapter rail */}
       <aside
-        aria-label="Archive chapter rail"
-        className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-border bg-background/95 px-5 py-7 lg:flex"
+        aria-label="Siddhant Wadher portfolio navigation"
+        className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col justify-between border-r border-border bg-background/95 px-4 py-5 lg:flex"
       >
-        <div className="space-y-6">
-          <div className="space-y-2 border-b border-border pb-5">
-            <div className="flex items-center justify-between">
-              <TechnicalLabel variant="lime">
-                {SITE_CONFIG.archiveCode}
-              </TechnicalLabel>
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 bg-accent"
-              />
+        <div className="space-y-4">
+          {/* Personal identity first, archive theme second */}
+          <div className="space-y-1 border-b border-border pb-4">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[13px] font-bold tracking-[0.08em] text-foreground uppercase">
+                {SITE_CONFIG.name}
+              </p>
+              <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-accent" />
             </div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-foreground uppercase">
-              {SITE_CONFIG.archiveTitle}
+            <p className="font-mono text-[10px] font-medium tracking-[0.16em] text-accent uppercase">
+              {SITE_CONFIG.portfolioSubtitle}
             </p>
-            <p className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
-              INDEX: {SITE_CONFIG.name}
+            <p className="font-mono text-[9.5px] tracking-[0.13em] text-muted uppercase">
+              {SITE_CONFIG.archiveCode}
             </p>
           </div>
 
-          <nav aria-label="Archive chapters">
-            <ul className="space-y-1">
-              {ARCHIVE_CHAPTERS.map((chapter, index) => {
-                const isActive = chapter.id === activeId;
-                return (
-                  <li key={chapter.id}>
-                    <button
-                      ref={(el) => {
-                        railButtonsRef.current[index] = el;
-                      }}
-                      type="button"
-                      data-cursor="link"
-                      onClick={() => navigateToChapter(chapter)}
-                      onKeyDown={(event) => handleRailKeyDown(event, index)}
-                      aria-current={isActive ? "location" : undefined}
-                      className={cn(
-                        "group relative flex w-full items-center justify-between rounded-[2px] px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-                        isActive
-                          ? "bg-surface text-foreground"
-                          : "text-muted hover:bg-surface/60 hover:text-foreground",
-                      )}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="active-chapter-rail"
-                          transition={
-                            prefersReducedMotion
-                              ? { duration: 0 }
-                              : { type: "spring", stiffness: 420, damping: 32 }
-                          }
-                          aria-hidden="true"
-                          className="absolute inset-y-1 left-0 w-[2px] bg-accent"
-                        />
-                      )}
+          <div className="space-y-2">
+            <p className="px-2 font-mono text-[9.5px] tracking-[0.16em] text-muted/80 uppercase">
+              PORTFOLIO CHAPTERS
+            </p>
 
-                      <span className="flex items-center gap-2.5 pl-1.5 font-mono text-[11px] tracking-[0.14em] uppercase">
-                        <span
-                          className={cn(
-                            "tabular-nums transition-colors",
-                            isActive
-                              ? "text-accent"
-                              : "text-muted/70 group-hover:text-accent",
-                          )}
-                        >
-                          {chapter.number}
+            <nav aria-label="Siddhant Wadher portfolio chapters">
+              <ul className="space-y-0.5">
+                {ARCHIVE_CHAPTERS.map((chapter, index) => {
+                  const isActive = chapter.id === activeId;
+                  return (
+                    <li key={chapter.id}>
+                      <button
+                        ref={(el) => {
+                          railButtonsRef.current[index] = el;
+                        }}
+                        type="button"
+                        data-cursor="link"
+                        onClick={() => navigateToChapter(chapter)}
+                        onKeyDown={(event) => handleRailKeyDown(event, index)}
+                        aria-current={isActive ? "location" : undefined}
+                        className={cn(
+                          "group relative flex w-full items-center justify-between rounded-[2px] px-2 py-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                          isActive
+                            ? "bg-surface text-foreground"
+                            : "text-muted hover:bg-surface/60 hover:text-foreground",
+                        )}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="active-chapter-rail"
+                            transition={
+                              prefersReducedMotion
+                                ? { duration: 0 }
+                                : { type: "spring", stiffness: 420, damping: 32 }
+                            }
+                            aria-hidden="true"
+                            className="absolute inset-y-1 left-0 w-[2px] bg-accent"
+                          />
+                        )}
+
+                        <span className="flex items-center gap-2 pl-1.5 font-mono text-[10.5px] tracking-[0.13em] uppercase">
+                          <span
+                            className={cn(
+                              "tabular-nums transition-colors",
+                              isActive
+                                ? "text-accent"
+                                : "text-muted/70 group-hover:text-accent",
+                            )}
+                          >
+                            {chapter.number}
+                          </span>
+                          <span className="text-border" aria-hidden="true">
+                            /
+                          </span>
+                          <span className="font-medium">{chapter.label}</span>
                         </span>
-                        <span className="text-border" aria-hidden="true">
-                          /
-                        </span>
-                        <span className="font-medium">{chapter.label}</span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </div>
 
           {pendingNotice && (
             <p
               role="status"
               aria-live="polite"
-              className="border border-border bg-surface px-2.5 py-2 font-mono text-[10px] leading-relaxed tracking-[0.1em] text-accent-secondary uppercase"
+              className="border border-border bg-surface px-2.5 py-1.5 font-mono text-[9.5px] leading-relaxed tracking-[0.1em] text-accent-secondary uppercase"
             >
               {pendingNotice}
             </p>
           )}
         </div>
 
-        <div className="space-y-3 border-t border-border pt-4">
+        <div className="space-y-2.5 border-t border-border pt-3.5">
           <ScrollProgress orientation="vertical" showReadout />
-          <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.14em] text-muted/80 uppercase">
+          <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.14em] text-muted/80 uppercase">
             <span>NAV: ↑↓ / TAB</span>
-            <span>VOL.2026</span>
+            <span>2026</span>
           </div>
         </div>
       </aside>
     </>
   );
 }
-

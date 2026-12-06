@@ -15,13 +15,18 @@ export interface SocialLink {
 }
 
 export interface SiteConfig {
-  archiveTitle: string;
+  archiveTheme: string;
   archiveCode: string;
+  portfolioSubtitle: string;
   name: string;
-  headline: string;
+  firstName: string;
+  lastName: string;
+  roleLines: readonly [string, string];
+  eyebrowLabel: string;
+  pageTitle: string;
   description: string;
+  heroIntroduction: string;
   availabilityLabel: string;
-  roles: readonly string[];
   resumeUrl: string | null;
   chapters: readonly ChapterItem[];
   socialLinks: readonly SocialLink[];

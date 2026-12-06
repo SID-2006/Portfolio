@@ -13,7 +13,7 @@ const VARIANT_CLASSES: Record<TechnicalLabelVariant, string> = {
   lime: "text-accent",
   violet: "text-accent-secondary",
   bordered:
-    "border border-border bg-surface px-2.5 py-1 text-muted",
+    "border border-border bg-surface px-2 py-0.5 text-muted",
 };
 
 /**
@@ -29,7 +29,7 @@ export function TechnicalLabel({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.16em] uppercase sm:text-xs",
+        "inline-flex items-center gap-1.5 font-mono text-[10px] font-medium tracking-[0.15em] uppercase sm:text-[11px]",
         VARIANT_CLASSES[variant],
         className,
       )}
@@ -44,4 +44,3 @@ export function TechnicalLabel({
     </span>
   );
 }
-

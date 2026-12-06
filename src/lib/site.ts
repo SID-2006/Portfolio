@@ -60,19 +60,20 @@ export const ARCHIVE_CHAPTERS: readonly ChapterItem[] = [
 ] as const;
 
 export const SITE_CONFIG: SiteConfig = {
-  archiveTitle: "THE ENGINEER'S ARCHIVE",
-  archiveCode: "ARC // SW-01",
+  archiveTheme: "THE ENGINEER'S ARCHIVE",
+  archiveCode: "ENGINEERING ARCHIVE / SW-01",
+  portfolioSubtitle: "DEVELOPER PORTFOLIO",
   name: "SIDDHANT WADHER",
-  headline: "Engineer. Builder. Explorer.",
+  firstName: "SIDDHANT",
+  lastName: "WADHER.",
+  roleLines: ["SOFTWARE ENGINEER", "AI & DATA SCIENCE"],
+  eyebrowLabel: "PERSONAL PORTFOLIO / 2026",
+  pageTitle: "Siddhant Wadher | Software Engineer & AI Developer",
   description:
-    "I explore the intersection of software engineering, artificial intelligence and data-driven systems — turning ideas into working products.",
+    "Explore the portfolio of Siddhant Wadher, a Computer Science student specializing in AI & Data Science, software engineering, machine learning and full-stack development.",
+  heroIntroduction:
+    "I'm a Computer Science student building software, intelligent systems and practical AI solutions. I enjoy turning complex ideas into working products.",
   availabilityLabel: "AVAILABLE FOR OPPORTUNITIES",
-  roles: [
-    "SOFTWARE ENGINEERING",
-    "AI & DATA SCIENCE",
-    "INTELLIGENT SYSTEMS",
-    "AI ENGINEER",
-  ],
   resumeUrl: null,
   chapters: ARCHIVE_CHAPTERS,
   socialLinks: [

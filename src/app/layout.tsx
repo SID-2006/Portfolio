@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.archiveTitle} — ${SITE_CONFIG.name}`,
+  title: SITE_CONFIG.pageTitle,
   description: SITE_CONFIG.description,
 };
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className="archive-grain pointer-events-none fixed inset-0 z-50 opacity-[0.035]"
           />
           <ChapterNavigation />
-          <main className="flex-1 lg:pl-64">{children}</main>
+          <main className="flex-1 lg:pl-60">{children}</main>
           <Footer />
         </MotionProvider>
       </body>
