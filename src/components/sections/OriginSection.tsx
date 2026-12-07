@@ -28,7 +28,7 @@ const PROFILE_FIELDS: readonly ProfileField[] = [
   { label: "GRADUATION", value: "2028", tone: "lime" },
   {
     label: "PRIMARY FOCUS",
-    value: "AI, Machine Learning & Data Science",
+    value: "AI/ML, Data Science & Analytics",
     tone: "lime",
   },
   {
@@ -45,18 +45,18 @@ const PROFILE_FIELDS: readonly ProfileField[] = [
 const ENGINEERING_STAGES: readonly JourneyStage[] = [
   {
     stage: "STAGE 01",
-    tag: "FOUNDATIONS",
-    title: "Programming & Analytical Foundations",
+    tag: "AI & ML",
+    title: "Artificial Intelligence & Machine Learning",
     summary:
-      "Building core computer science and problem-solving fundamentals using Python and Java.",
+      "Exploring intelligent systems, experimenting with ML models, and building core Python workflows.",
     accent: "lime",
   },
   {
     stage: "STAGE 02",
-    tag: "AI & DATA",
-    title: "Machine Learning & Data Science",
+    tag: "DATA & ANALYTICS",
+    title: "Data Science & Analytics",
     summary:
-      "Exploring data analysis, model training, and machine learning workflows at Ramdeobaba University.",
+      "Studying data analysis, statistical patterns, and data-driven problem solving at Ramdeobaba University.",
     accent: "violet",
   },
   {
@@ -64,15 +64,15 @@ const ENGINEERING_STAGES: readonly JourneyStage[] = [
     tag: "DEEP LEARNING & CV",
     title: "Deep Learning & Computer Vision",
     summary:
-      "Experimenting with neural networks, computer vision tasks, and practical AI problem solving.",
+      "Experimenting with neural networks and computer vision tasks to solve practical visual recognition problems.",
     accent: "lime",
   },
   {
     stage: "STAGE 04",
     tag: "APPLICATION",
-    title: "Software & Full-Stack Integration",
+    title: "Software & Full-Stack Development",
     summary:
-      "Using React, Next.js, and software development skills to turn AI/ML experiments into working applications.",
+      "Using Java, React, and Next.js as supporting skills to turn AI/ML experiments into working applications.",
     accent: "violet",
   },
 ] as const;

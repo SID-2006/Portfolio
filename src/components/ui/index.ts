@@ -7,6 +7,7 @@ export {
 export { Container, type ContainerProps } from "./Container";
 export {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   DownloadIcon,
   GitHubIcon,
   LinkedInIcon,

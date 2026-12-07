@@ -66,13 +66,13 @@ export const SITE_CONFIG: SiteConfig = {
   name: "SIDDHANT WADHER",
   firstName: "SIDDHANT",
   lastName: "WADHER.",
-  roleLines: ["SOFTWARE ENGINEER", "AI & DATA SCIENCE"],
+  roleLines: ["AI/ML & DATA SCIENCE", "DEVELOPER"],
   eyebrowLabel: "PERSONAL PORTFOLIO / 2026",
-  pageTitle: "Siddhant Wadher | Software Engineer & AI Developer",
+  pageTitle: "Siddhant Wadher | AI/ML & Data Science Developer",
   description:
-    "Explore the portfolio of Siddhant Wadher, a Computer Science student specializing in AI & Data Science, software engineering, machine learning and full-stack development.",
+    "Explore the portfolio of Siddhant Wadher, an AI & Data Science undergraduate exploring machine learning, artificial intelligence, computer vision and intelligent applications.",
   heroIntroduction:
-    "I'm a Computer Science student building software, intelligent systems and practical AI solutions. I enjoy turning complex ideas into working products.",
+    "I'm a Computer Science undergraduate exploring Artificial Intelligence, Machine Learning and Data Science. I build intelligent systems, experiment with models and transform data-driven ideas into practical applications.",
   availabilityLabel: "AVAILABLE FOR OPPORTUNITIES",
   resumeUrl: null,
   chapters: ARCHIVE_CHAPTERS,

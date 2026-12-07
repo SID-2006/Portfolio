@@ -16,27 +16,27 @@ interface SubsystemSpec {
 
 const SUBSYSTEMS: readonly SubsystemSpec[] = [
   {
-    id: "software",
-    code: "01_SYS",
-    title: "SOFTWARE ENGINEERING",
-    pipeline: "JAVA · REACT · NEXT.JS",
-    status: "FULL-STACK",
+    id: "ai-ml",
+    code: "01_AI",
+    title: "AI & MACHINE LEARNING",
+    pipeline: "PYTHON · ML · INTELLIGENT SYSTEMS",
+    status: "PRIMARY_FOCUS",
     accent: "lime",
   },
   {
-    id: "ai",
-    code: "02_AI",
-    title: "AI & DATA SCIENCE",
-    pipeline: "PYTHON · MACHINE LEARNING",
-    status: "PRACTICAL_AI",
+    id: "data-vision",
+    code: "02_CV",
+    title: "DATA SCIENCE & VISION",
+    pipeline: "ANALYTICS · DEEP LEARNING · CV",
+    status: "CORE_AREA",
     accent: "violet",
   },
   {
-    id: "archive",
-    code: "03_LAB",
-    title: "PERSONAL PROJECTS",
-    pipeline: "IDEA → SYSTEM → PRODUCT",
-    status: "ARCHIVE_SW01",
+    id: "software",
+    code: "03_SYS",
+    title: "SOFTWARE & FULL-STACK",
+    pipeline: "JAVA · REACT · NEXT.JS",
+    status: "SUPPORTING",
     accent: "lime",
   },
 ] as const;
@@ -300,7 +300,15 @@ export function ArchiveSchematic() {
             DOMAIN
           </dt>
           <dd className="mt-0.5 font-medium text-foreground">
-            SOFTWARE ENGINEERING / AI
+            AI/ML &amp; DATA SCIENCE
+          </dd>
+        </div>
+        <div className="p-2.5 sm:p-3">
+          <dt className="text-[9.5px] tracking-[0.15em] text-muted uppercase">
+            FOCUS
+          </dt>
+          <dd className="mt-0.5 font-medium text-accent-secondary">
+            ML · DEEP LEARNING · CV
           </dd>
         </div>
         <div className="p-2.5 sm:p-3">
@@ -313,17 +321,9 @@ export function ArchiveSchematic() {
         </div>
         <div className="p-2.5 sm:p-3">
           <dt className="text-[9.5px] tracking-[0.15em] text-muted uppercase">
-            FOCUS
-          </dt>
-          <dd className="mt-0.5 font-medium text-foreground">
-            MACHINE LEARNING / FULL-STACK
-          </dd>
-        </div>
-        <div className="p-2.5 sm:p-3">
-          <dt className="text-[9.5px] tracking-[0.15em] text-muted uppercase">
             ARCHIVE
           </dt>
-          <dd className="mt-0.5 font-medium text-accent-secondary">
+          <dd className="mt-0.5 font-medium text-foreground">
             PERSONAL PROJECTS
           </dd>
         </div>

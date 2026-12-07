@@ -25,32 +25,63 @@ export function ChapterNavigation() {
     ARCHIVE_CHAPTERS.find((chapter) => chapter.id === activeId) ??
     ARCHIVE_CHAPTERS[0];
 
-  // Observe whichever chapter sections exist in the DOM to track the active chapter.
+  // Track the currently active chapter accurately across sections of any height.
   useEffect(() => {
-    const sections = ARCHIVE_CHAPTERS.map((chapter) =>
-      document.getElementById(chapter.id),
-    ).filter((el): el is HTMLElement => el !== null);
+    let rafId = 0;
 
-    if (sections.length === 0) return;
+    const updateActiveChapter = () => {
+      const mountedChapters = ARCHIVE_CHAPTERS.map((chapter) => ({
+        id: chapter.id,
+        element: document.getElementById(chapter.id),
+      })).filter(
+        (item): item is { id: string; element: HTMLElement } =>
+          item.element !== null,
+      );
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (mountedChapters.length === 0) return;
 
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+      const focalY = window.innerHeight * 0.34;
+      const atBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 40;
+
+      if (atBottom) {
+        const last = mountedChapters[mountedChapters.length - 1];
+        setActiveId((prev) => (prev === last.id ? prev : last.id));
+        return;
+      }
+
+      let currentId = mountedChapters[0].id;
+      for (const item of mountedChapters) {
+        const rect = item.element.getBoundingClientRect();
+        if (rect.top <= focalY) {
+          currentId = item.id;
+        } else {
+          break;
         }
-      },
-      {
-        rootMargin: "-25% 0px -45% 0px",
-        threshold: [0.15, 0.4, 0.7],
-      },
-    );
+      }
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      setActiveId((prev) => (prev === currentId ? prev : currentId));
+    };
+
+    const handleScrollOrResize = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        setPendingNotice(null);
+        updateActiveChapter();
+      });
+    };
+
+    updateActiveChapter();
+    window.addEventListener("scroll", handleScrollOrResize, { passive: true });
+    window.addEventListener("resize", handleScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScrollOrResize);
+      window.removeEventListener("resize", handleScrollOrResize);
+    };
   }, []);
 
   // Close mobile directory drawer on Escape.
@@ -70,11 +101,11 @@ export function ChapterNavigation() {
 
   const navigateToChapter = useCallback(
     (chapter: ChapterItem) => {
-      setActiveId(chapter.id);
       setIsDrawerOpen(false);
 
       const target = document.getElementById(chapter.id);
       if (target) {
+        setActiveId(chapter.id);
         setPendingNotice(null);
         target.scrollIntoView({
           behavior: prefersReducedMotion ? "auto" : "smooth",

@@ -32,6 +32,44 @@ export interface SiteConfig {
   socialLinks: readonly SocialLink[];
 }
 
+export interface ProjectImage {
+  src: string;
+  label: string;
+  alt: string;
+  caption: string;
+}
+
+export interface MetricItem {
+  label: string;
+  value: string;
+}
+
+export interface MetricGroup {
+  title: string;
+  accent: "lime" | "violet";
+  metrics: readonly MetricItem[];
+}
+
+export type ProjectTier = "flagship" | "featured" | "archive";
+
+export interface ProjectEntry {
+  number: string;
+  id: string;
+  fileCode: string;
+  title: string;
+  category: string;
+  tier: ProjectTier;
+  githubUrl: string;
+  liveUrl?: string;
+  description: string;
+  capabilities: readonly string[];
+  stack: readonly string[];
+  images?: readonly ProjectImage[];
+  metricGroups?: readonly MetricGroup[];
+  metricDisclaimer?: string;
+  workflowSteps?: readonly string[];
+}
+
 export interface WithChildren {
   children: ReactNode;
 }
