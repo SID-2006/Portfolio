@@ -1,8 +1,12 @@
 import {
   ArsenalSection,
+  ConnectionSection,
   ExperimentsSection,
+  FieldLogSection,
   HeroSection,
+  MilestonesSection,
   OriginSection,
+  ResumeSection,
 } from "@/components/sections";
 
 export default function HomePage() {
@@ -12,6 +16,10 @@ export default function HomePage() {
       <OriginSection />
       <ArsenalSection />
       <ExperimentsSection />
+      <FieldLogSection />
+      <MilestonesSection />
+      <ConnectionSection />
+      <ResumeSection />
     </>
   );
 }

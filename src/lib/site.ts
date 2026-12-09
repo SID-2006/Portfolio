@@ -74,7 +74,7 @@ export const SITE_CONFIG: SiteConfig = {
   heroIntroduction:
     "I'm a Computer Science undergraduate exploring Artificial Intelligence, Machine Learning and Data Science. I build intelligent systems, experiment with models and transform data-driven ideas into practical applications.",
   availabilityLabel: "AVAILABLE FOR OPPORTUNITIES",
-  resumeUrl: null,
+  resumeUrl: "/Siddhant_Wadher_Resume.pdf",
   chapters: ARCHIVE_CHAPTERS,
   socialLinks: [
     {

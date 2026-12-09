@@ -110,7 +110,7 @@ export const ARCHIVE_PROJECTS: readonly ProjectEntry[] = [
     capabilities: [
       "OCR-based text and table extraction.",
       "Image preprocessing using OpenCV.",
-      "Tesseract OCR integration.",
+      "PaddleOCR integration.",
       "Manual correction of extracted table data.",
       "Excel export for structured data.",
       "Web interface for interacting with the extraction workflow.",
@@ -121,7 +121,7 @@ export const ARCHIVE_PROJECTS: readonly ProjectEntry[] = [
       "DATA CORRECTION",
       "EXCEL EXPORT",
     ],
-    stack: ["Python", "OpenCV", "Tesseract OCR", "Flask", "React"],
+    stack: ["Python", "OpenCV", "PaddleOCR", "Flask", "React"],
     images: [
       {
         src: "/images/projects/scan-to-excel/sample-table-scan.png",

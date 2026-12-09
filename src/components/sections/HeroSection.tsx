@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { FadeIn } from "@/components/motion";
 import {
   ArrowRightIcon,
@@ -23,7 +23,6 @@ type ConfiguredSocialLink = SocialLink & { href: string };
  * comfortably within desktop viewports while maintaining hierarchy and spacing.
  */
 export function HeroSection() {
-  const prefersReducedMotion = useReducedMotion();
   const [exploreNotice, setExploreNotice] = useState(false);
 
   const activeSocialLinks = SITE_CONFIG.socialLinks.filter(
@@ -34,8 +33,11 @@ export function HeroSection() {
     const target = document.getElementById("experiments");
     if (target) {
       setExploreNotice(false);
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
       target.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
+        behavior: reduceMotion ? "auto" : "smooth",
         block: "start",
       });
     } else {
@@ -71,17 +73,15 @@ export function HeroSection() {
 
             <div className="inline-flex items-center gap-2 border border-border bg-surface px-2.5 py-1">
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                {!prefersReducedMotion && (
-                  <motion.span
-                    animate={{ scale: [1, 1.9, 1], opacity: [0.8, 0, 0.8] }}
-                    transition={{
-                      duration: 2.2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="absolute inline-flex h-full w-full rounded-full bg-accent"
-                  />
-                )}
+                <motion.span
+                  animate={{ scale: [1, 1.9, 1], opacity: [0.8, 0, 0.8] }}
+                  transition={{
+                    duration: 2.2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="motion-reduce:hidden absolute inline-flex h-full w-full rounded-full bg-accent"
+                />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
               <span className="font-mono text-[10px] font-medium tracking-[0.15em] text-foreground uppercase">

@@ -18,6 +18,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: SITE_CONFIG.pageTitle,
   description: SITE_CONFIG.description,
+  openGraph: {
+    title: SITE_CONFIG.pageTitle,
+    description: SITE_CONFIG.description,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_CONFIG.pageTitle,
+    description: SITE_CONFIG.description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

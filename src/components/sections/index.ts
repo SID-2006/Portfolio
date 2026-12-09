@@ -1,5 +1,10 @@
 export { ArchiveSchematic } from "./ArchiveSchematic";
 export { ArsenalSection } from "./ArsenalSection";
+export { CertificatePreview } from "./CertificatePreview";
+export { ConnectionSection } from "./ConnectionSection";
 export { ExperimentsSection } from "./ExperimentsSection";
+export { FieldLogSection } from "./FieldLogSection";
 export { HeroSection } from "./HeroSection";
+export { MilestonesSection } from "./MilestonesSection";
 export { OriginSection } from "./OriginSection";
+export { ResumeSection } from "./ResumeSection";
