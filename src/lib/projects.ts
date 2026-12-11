@@ -18,6 +18,7 @@ export const ARCHIVE_PROJECTS: readonly ProjectEntry[] = [
     category: "AI / COMPUTER VISION / HEALTHCARE",
     tier: "flagship",
     githubUrl: "https://github.com/SID-2006/Doctor-Dental-AI",
+    liveUrl: "https://doctor-dental-ai.vercel.app/",
     description:
       "An AI-powered dental imaging system designed to analyze panoramic dental X-rays through automated tooth detection, enumeration, disease identification, and orthodontic screening.",
     capabilities: [

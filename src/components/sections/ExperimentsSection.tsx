@@ -113,12 +113,25 @@ function FlagshipDentalProject({ project }: { project: ProjectEntry }) {
             </div>
           </div>
 
-          <div className="pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {project.liveUrl && (
+              <Button
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="primary"
+                size="md"
+                aria-label={`Open live ${project.title} deployment`}
+              >
+                <span>Live Demo</span>
+                <ArrowUpRightIcon className="h-3.5 w-3.5" />
+              </Button>
+            )}
             <Button
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              variant="primary"
+              variant={project.liveUrl ? "secondary" : "primary"}
               size="md"
               aria-label={`View ${project.title} repository on GitHub`}
             >
