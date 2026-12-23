@@ -36,7 +36,7 @@ export const EDUCATION_RECORD: EducationRecord = {
  */
 export const ACADEMIC_PERFORMANCE: AcademicPerformanceRecord = {
   recordCode: "PERF_01.GPA",
-  cgpa: "9.35",
+  cgpa: "9.39",
   label: "CURRENT CGPA",
   context: "Latest reported academic performance",
 };
