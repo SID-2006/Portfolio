@@ -8,3 +8,4 @@ export { HeroSection } from "./HeroSection";
 export { MilestonesSection } from "./MilestonesSection";
 export { OriginSection } from "./OriginSection";
 export { ResumeSection } from "./ResumeSection";
+export { TopologyGraphPanel } from "./TopologyGraphPanel";

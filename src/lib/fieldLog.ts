@@ -158,4 +158,5 @@ export const TECHNICAL_MILESTONE: TechnicalMilestone = {
   domain: "Data Structures & Algorithms",
   description:
     "Consistent problem-solving practice across data structures, algorithms, and programming challenges.",
+  profileUrl: "https://leetcode.com/u/Siddhant_302/",
 };

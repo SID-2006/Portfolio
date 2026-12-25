@@ -526,6 +526,22 @@ export function FieldLogSection() {
                   <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-[15px]">
                     {TECHNICAL_MILESTONE.description}
                   </p>
+
+                  {TECHNICAL_MILESTONE.profileUrl && (
+                    <div className="pt-1">
+                      <Button
+                        href={TECHNICAL_MILESTONE.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="secondary"
+                        size="sm"
+                        aria-label="Open Siddhant Wadher LeetCode profile"
+                      >
+                        <span>View LeetCode Profile</span>
+                        <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </article>
             </div>

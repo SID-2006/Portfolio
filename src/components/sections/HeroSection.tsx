@@ -14,7 +14,7 @@ import {
 } from "@/components/ui";
 import { SITE_CONFIG } from "@/lib/site";
 import type { SocialLink } from "@/types";
-import { ArchiveSchematic } from "./ArchiveSchematic";
+import { TopologyGraphPanel } from "./TopologyGraphPanel";
 
 type ConfiguredSocialLink = SocialLink & { href: string };
 
@@ -195,13 +195,13 @@ export function HeroSection() {
             )}
           </div>
 
-          {/* Right compact engineering schematic panel */}
+          {/* Right interactive archive topology panel */}
           <FadeIn
             delay={0.18}
             yOffset={14}
             className="md:col-span-6 lg:col-span-5"
           >
-            <ArchiveSchematic />
+            <TopologyGraphPanel />
           </FadeIn>
         </div>
       </Container>

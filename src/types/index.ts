@@ -122,6 +122,7 @@ export interface TechnicalMilestone {
   platform: string;
   domain: string;
   description: string;
+  profileUrl?: string;
 }
 
 export interface EducationRecord {
